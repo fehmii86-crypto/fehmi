@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fehmi Gökyıldırım</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: girişimcinin kendi sesi — sıcak, net, iddiasız ama kendinden emin
+   IDEA: İstanbul'da bir girişimcinin "iş haritası": tek merkezden dallanan markalar
+   PICTURE: FG merkezli, gıda ve teknoloji kollarına ayrılan proje ağı (canlı SVG)
+   COLOUR and TYPE: kiremit kırmızısı #e2452b baskın vurgu, derin petrol #0f2e33 zemin bantları, kum #f6f1ea; Archivo + Inter
+   LAYOUT: tam genişlik bantlar; hero solda metin+ağ aşağıda değil yanında değil: üstte başlık, altında geniş ağ; projeler filtreli ızgara */
+:root{color-scheme:light dark;--bg:light-dark(#f6f1ea,#0c1a1d);--card:light-dark(#fffdf9,#132629);--ink:light-dark(#14211f,#eef3f1);--mut:light-dark(#5b6763,#9fb0ab);
+ --line:light-dark(#e4dccf,#24393c);--red:#e2452b;--teal:light-dark(#0f2e33,#0f2e33);--teal2:#1d6b6f;--sand:#f6f1ea}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+a{color:inherit}
+.band{padding:clamp(28px,5vw,72px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+nav.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.top .in{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:800 18px Archivo,system-ui,sans-serif;text-decoration:none}
+.logo b{width:36px;height:36px;border-radius:10px;background:var(--red);color:#fff;display:grid;place-items:center;font-size:15px}
+nav.top .links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+nav.top .links a{text-decoration:none;color:var(--mut);font-weight:500}
+nav.top .links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.btn.pri{background:var(--red);color:#fff}.btn.pri:hover{filter:brightness(1.07)}
+.btn.sec{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn:focus-visible,.chip:focus-visible{outline:3px solid var(--teal2);outline-offset:2px}
+
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,5.2vw,58px);font-weight:900;letter-spacing:-.02em}
+.hero p.lead{font-size:18px;color:var(--mut);max-width:34em;margin:18px 0 26px}
+.hero .meta{display:flex;gap:22px;margin-top:28px;flex-wrap:wrap}
+.hero .meta div{font-size:14px;color:var(--mut)}
+.hero .meta b{display:block;font:800 26px Archivo,system-ui,sans-serif;color:var(--ink)}
+.map{position:relative;aspect-ratio:1.15;background:var(--teal);border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -30px #0f2e3399}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .cap{position:absolute;left:18px;bottom:14px;color:#cfe3df;font-size:13px}
+
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.sec-h h2{font-size:clamp(30px,3.6vw,44px);font-weight:800}
+.sec-h p{color:var(--mut);max-width:36em;margin:10px 0 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 15px Inter;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.pc .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pc .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:800 16px Archivo,system-ui,sans-serif;color:#fff}
+.pc h3{font-size:20px;font-weight:800}
+.pc p{margin:0;color:var(--mut);font-size:15px}
+.st{font-size:13px;font-weight:600;padding:4px 10px;border-radius:20px;white-space:nowrap}
+.st.a{background:#1d6b6f22;color:var(--teal2)}.st.b{background:#e2452b1f;color:var(--red)}.st.c{background:#8884;color:var(--mut)}
+.pc .k{font-size:13px;color:var(--mut);margin-top:auto;padding-top:6px}
+
+.dark{background:var(--teal);color:#eef3f1}
+.dark .sec-h p,.dark .mut{color:#a9c3be}
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.sv{border:1px solid #ffffff22;border-radius:18px;padding:20px;background:#ffffff08}
+.sv h3{font-size:19px;margin-bottom:6px}
+.sv p{margin:0;color:#b9d0cb;font-size:15px}
+.sv .no{font:800 13px Archivo,system-ui,sans-serif;color:var(--red);margin-bottom:10px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.step{border-top:3px solid var(--red);padding-top:14px}
+.step b{font:800 18px Archivo,system-ui,sans-serif;display:block;margin-bottom:4px}
+.step span{color:#b9d0cb;font-size:15px}
+.ajan{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:30px;padding:20px;border-radius:18px;background:#ffffff0d}
+
+.about .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 22px 22px}
+.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--red)}
+.tl .y{font:800 15px Archivo,system-ui,sans-serif;color:var(--red);white-space:nowrap}
+.tl .t{font-weight:600}
+.tl .d{color:var(--mut);font-size:15px}
+.ai{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:center}
+.ai .face{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff7a5c,var(--red) 60%,#a72c18);display:grid;place-items:center;color:#fff;font:900 40px Archivo,system-ui,sans-serif;position:relative}
+.ai .face::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px dashed var(--red);opacity:.5;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ai h3{font-size:22px;margin-bottom:6px}
+.ai p{margin:0;color:var(--mut)}
+.soon{display:inline-block;font-size:13px;font-weight:600;color:var(--red);margin-top:10px}
+
+.contact .box{background:var(--red);color:#fff;border-radius:28px;padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center}
+.contact h2{font-size:clamp(30px,4vw,48px);font-weight:900}
+.contact p{margin:12px 0 0;opacity:.92}
+.contact .act{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.contact .btn.w{background:#fff;color:var(--red)}
+.contact .btn.o{border:1.5px solid #ffffffaa;color:#fff;background:transparent}
+.contact .num{font-size:14px;opacity:.9;text-align:center;white-space:nowrap}
+footer{padding:26px max(5vw,16px);color:var(--mut);font-size:14px;text-align:center}
+@media(max-width:860px){.hero .in,.about .in,.contact .box{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav.top .links{display:none}.ai{grid-template-columns:minmax(0,1fr);justify-items:start}}
+@media(prefers-reduced-motion:reduce){.ai .face::after,.pulse{animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav class="top"><div class="in">
+ <a class="logo" href="#top"><b>FG</b>Fehmi Gökyıldırım</a>
+ <div class="links"><a href="#projeler">Projeler</a><a href="#hizmetler">Ajans2fe hizmetleri</a><a href="#hakkimda">Hakkımda</a><a href="#iletisim">İletişim</a></div>
+ <a class="btn pri" href="https://wa.me/905330684168">WhatsApp</a>
+</div></nav>
+
+<header class="band hero" id="top"><div class="in">
+ <div>
+  <h1>Gıdadan yazılıma, sahadan ekrana.</h1>
+  <p class="lead">İstanbul'da gıda üretimi ve dağıtımı yapan, aynı zamanda kendi işleri için geliştirdiği yazılımları ve yapay zekâ araçlarını başka işletmelere de sunan bir girişimciyim. Bu sayfada yürüttüğüm markaları ve sunduğum hizmetleri bulabilirsin.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn pri" href="#projeler">Projeleri gör</a><a class="btn sec" href="#hizmetler">İşletmem için ne yapabilirsin?</a></div>
+  <div class="meta"><div><b>2003</b>pazarlamada başlangıç</div><div><b>2013</b>kendi işlerim</div><div><b id="pcount">0</b>marka ve proje</div></div>
+ </div>
+ <div class="map" aria-label="Projelerin haritası"><svg id="net" viewBox="0 0 600 520" role="img"></svg><div class="cap"><span style="color:#7fc3c0">● Yazılım ve yapay zekâ</span> &nbsp; <span style="color:#ff8a70">● Gıda</span> &nbsp; <span style="color:#e7b25c">● Ajans ve medya</span></div></div>
+</div></header>
+
+<section class="band" id="projeler"><div class="in">
+ <div class="sec-h"><div><h2>Markalar ve projeler</h2><p>Bir kısmı yıllardır sahada çalışıyor, bir kısmı yeni geliştiriliyor. Durumları burada açıkça yazıyor.</p></div>
+  <div class="chips" id="chips"></div></div>
+ <div class="grid" id="pgrid"></div>
+</div></section>
+
+<section class="band dark" id="hizmetler"><div class="in">
+ <div class="sec-h"><div><h2>Ajans2fe: işletmeler için dijital hizmetler</h2><p>Kendi markalarım için yaptığım işleri, interneti zayıf olan işletmelere de yapıyorum. Ne yaptığımızı ve nasıl çalıştığımızı sade şekilde anlatıyorum; sürpriz ücret yok.</p></div></div>
+ <div class="svc" id="svc"></div>
+ <div class="steps">
+  <div class="step"><b>1. Tanışma</b><span>İşletmeni, müşterini ve bugün nerede kaybettiğini konuşuruz.</span></div>
+  <div class="step"><b>2. Teklif</b><span>Neyi ne zaman teslim edeceğimizi ve fiyatını yazılı olarak veririz.</span></div>
+  <div class="step"><b>3. Kurulum ve takip</b><span>Kurarız, sana nasıl kullanılacağını gösteririz, sonuçları birlikte izleriz.</span></div>
+ </div>
+ <div class="ajan"><div><b style="font:800 20px Archivo,system-ui,sans-serif">İşletmen için konuşalım</b><div class="mut" style="font-size:15px">Web sitesi, sosyal medya, reklam ya da sipariş uygulaması.</div></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn sec" style="color:#fff;border-color:#ffffff55" href="https://ajans2fe.com">ajans2fe.com</a><a class="btn pri" href="https://wa.me/905330684168?text=Merhaba%20Fehmi%20Bey%2C%20i%C5%9Fletmem%20i%C3%A7in%20bilgi%20almak%20istiyorum.">WhatsApp'tan yaz</a></div></div>
+</div></section>
+
+<section class="band about" id="hakkimda"><div class="in">
+ <div>
+  <div class="sec-h" style="margin-bottom:20px"><div><h2>Hakkımda</h2><p>On yıl pazarlamada çalıştım, sonra kendi işlerimi kurdum. Bugün günüm sahada, akşamlarım ekran başında yeni araçlar geliştirerek geçiyor.</p></div></div>
+  <ul class="tl">
+   <li><span class="y">2003–2013</span><div class="t">Pazarlama</div><div class="d">Satış ve pazarlama tarafında çalıştım, sahayı ve müşteriyi tanıdım.</div></li>
+   <li><span class="y">2013</span><div class="t">Kendi işlerim</div><div class="d">Gıda üretimi ve dağıtımı ile dijital pazarlama ajansı Ajans2fe.</div></li>
+   <li><span class="y">Bugün</span><div class="t">Yazılım ve yapay zekâ</div><div class="d">Saha satış, muhasebe ve adisyon yazılımları; canlı yayın oyunları; yapay zekâ ile sesli asistanlar.</div></li>
+  </ul>
+ </div>
+ <div style="display:flex;flex-direction:column;gap:16px;justify-content:center">
+  <div class="ai"><div class="face" aria-hidden="true">FG</div><div><h3>Fehmi'nin yapay zekâ asistanı</h3><p>Projelerim ve hizmetlerim hakkında sorularını benim sesimle yanıtlayacak bir video ve ses asistanı hazırlıyorum.</p><span class="soon">Çok yakında bu sayfada</span></div></div>
+  <div class="pc"><h3>Çalışma şeklim</h3><p>Kendi işlerimde kullanmadığım bir şeyi satmam. Yazılımlarımın çoğu önce kendi ekibimin sorununu çözmek için doğdu, sonra başka işletmelere açıldı.</p></div>
+ </div>
+</div></section>
+
+<section class="band contact" id="iletisim"><div class="in"><div class="box">
+ <div><h2>Bir fikrin ya da işin mi var?</h2><p>Ortaklık, toptan ürün, yazılım ya da ajans işi için yaz. Gündüz sahadayım; akşam dönüş yapıyorum.</p></div>
+ <div class="act"><a class="btn w" href="https://wa.me/905330684168">WhatsApp'tan yaz</a><a class="btn o" href="tel:+905330684168">Ara</a><div class="num">0533 068 41 68 · İstanbul</div></div>
+</div></div></section>
+<footer>© <span id="yr"></span> Fehmi Gökyıldırım · İstanbul</footer>
+
+<script>
+{
+const P=[
+ {n:'Saha Beyin',c:'tek',d:'Sahadaki satış ekibinin müşteri, ziyaret ve siparişlerini takip ettiği saha satış CRM\'i.',s:'a',k:'İstanbul\'da saha ekibim kullanıyor'},
+ {n:'MuhasebePro',c:'tek',d:'Küçük işletmeler için tek dosyalık, kolay muhasebe yazılımı.',s:'b',k:'Gıda Bizde\'de kullanılıyor, geliştiriliyor'},
+ {n:'AdisyonPro',c:'tek',d:'Restoran ve kafeler için adisyon ve sipariş yönetimi.',s:'b',k:'Satışa hazırlanıyor'},
+ {n:'Meydan Live',c:'tek',d:'Canlı yayınlar için izleyicinin yorum ve hediyeyle oynadığı 3D oyunlar; Türkçe, İngilizce, Rusça ve Arapça.',s:'b',k:'Canlı yayında test ediliyor',u:'https://meydanlive.com'},
+ {n:'KlipStüdyo',c:'tek',d:'Uzun videolardan kısa dikey klipler çıkaran araç.',s:'b',k:'Geliştiriliyor'},
+ {n:'VoiceBase',c:'tek',d:'İşletmeler için yapay zekâ sesli asistan paneli.',s:'b',k:'Geliştiriliyor'},
+ {n:'Kartvizitlik',c:'tek',d:'Kâğıt kartvizitleri dijital rehbere çeviren uygulama.',s:'c',k:'Fikir aşamasında'},
+ {n:'Gıda Bizde',c:'gida',d:'Mozzarella üretimi ve işletmelere gıda tedariki.',s:'a',k:'Aktif'},
+ {n:'Balkan Süt',c:'gida',d:'Süt ve süt ürünleri dağıtımı.',s:'a',k:'Aktif'},
+ {n:'Tadında Kasap',c:'gida',d:'Toptan et, köfte ve burger köftesi.',s:'a',k:'Aktif'},
+ {n:'Efirli',c:'gida',d:'Bayrampaşa\'daki üretim tesisimiz ve ürün markamız.',s:'a',k:'Aktif'},
+ {n:'Bereket Meze',c:'gida',d:'Meze üretimi; toptan ve perakende.',s:'a',k:'Aktif'},
+ {n:'ORMA Limonata',c:'gida',d:'Dondurulmuş limonata konsantresi.',s:'a',k:'Aktif'},
+ {n:'Zone Coffee',c:'gida',d:'Kadıköy\'de nitelikli kahve.',s:'a',k:'Aktif'},
+ {n:'Ajans2fe',c:'medya',d:'İşletmelere web sitesi, sosyal medya ve reklam hizmeti veren dijital ajans.',s:'a',k:'Aktif',u:'https://ajans2fe.com'},
+ {n:'SOSO · ŞUŞU TV',c:'medya',d:'Çocuklar için YouTube animasyon kanalları.',s:'a',k:'Aktif'}
+];
+const CAT={hepsi:'Hepsi',tek:'Yazılım ve yapay zekâ',gida:'Gıda',medya:'Ajans ve medya'};
+const COL={tek:'#1d6b6f',gida:'#e2452b',medya:'#c4892b'};
+const ST={a:'Aktif',b:'Geliştiriliyor',c:'Fikir'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cur='hepsi';
+function draw(){
+ document.getElementById('chips').innerHTML=Object.entries(CAT).map(([k,v])=>`<button class="chip${k===cur?' on':''}" data-c="${k}">${v}</button>`).join('');
+ document.getElementById('pgrid').innerHTML=P.filter(p=>cur==='hepsi'||p.c===cur).map(p=>{const ini=p.n.replace(/[^A-Za-zÇĞİÖŞÜçğıöşü ]/g,'').split(' ').filter(Boolean).map(w=>w[0]).join('').slice(0,2);
+  return `<div class="pc"><div class="top"><div class="ic" style="background:${COL[p.c]}">${esc(ini)}</div><span class="st ${p.s}">${ST[p.s]}</span></div><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><div class="k">${esc(p.k)}${p.u?` · <a href="${p.u}">Gör</a>`:''}</div></div>`;}).join('');
+}
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cur=b.dataset.c;draw();});
+draw();
+document.getElementById('pcount').textContent=P.length;
+document.getElementById('yr').textContent=new Date().getFullYear();
+const S=[['01','Web sitesi','Hızlı açılan, telefonda düzgün görünen, Google\'da bulunan site.'],['02','Sipariş uygulaması','Menünü ya da ürünlerini müşterinin telefonuna taşıyan sipariş sistemi.'],['03','Sosyal medya','Instagram, Facebook ve TikTok hesaplarının kurulumu, paylaşım ve video çekimi.'],['04','Google İşletme ve reklam','Haritada görünür ol; Google ve Meta reklamlarıyla bölgendeki müşteriye ulaş.'],['05','Logo ve kurumsal kimlik','Logo, renkler ve ilk paylaşım tasarımları.'],['06','Yapay zekâ asistanı','Telefonu ve mesajları karşılayan, sipariş ve randevu alan asistan.']];
+document.getElementById('svc').innerHTML=S.map(([n,t,d])=>`<div class="sv"><div class="no">${n}</div><h3>${t}</h3><p>${d}</p></div>`).join('');
+// proje ağı
+const svg=document.getElementById('net');const cx=300,cy=260;
+const groups=[['tek',P.filter(p=>p.c==='tek'),-Math.PI*0.95,-Math.PI*0.13],['gida',P.filter(p=>p.c==='gida'),Math.PI*0.06,Math.PI*0.6],['medya',P.filter(p=>p.c==='medya'),Math.PI*0.74,Math.PI*0.88]];
+let h=`<defs><radialGradient id="g" cx="50%" cy="40%"><stop offset="0" stop-color="#ff7a5c"/><stop offset="1" stop-color="#c7351d"/></radialGradient></defs>`;
+for(let r=80;r<=260;r+=60)h+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#ffffff14"/>`;
+let nodes='';
+groups.forEach(([c,list,a0,a1])=>{list.forEach((p,i)=>{const a=a0+(a1-a0)*(list.length>1?i/(list.length-1):.5);const R=i%2?205:160;const x=cx+Math.cos(a)*R,y=cy+Math.sin(a)*R*.9;
+ h+=`<path d="M${cx} ${cy} Q${cx+Math.cos(a)*R*.5+20} ${cy+Math.sin(a)*R*.45} ${x} ${y}" fill="none" stroke="${COL[c]}" stroke-opacity=".55" stroke-width="2"/>`;
+ const w=Math.max(70,p.n.length*7.4+22);const lx=Math.min(590-w,Math.max(10,x-w/2));
+ nodes+=`<g><circle cx="${x}" cy="${y}" r="7" fill="${COL[c]}" stroke="#0f2e33" stroke-width="3"/><rect x="${lx}" y="${y+11}" width="${w}" height="24" rx="12" fill="#ffffff12"/><text x="${lx+w/2}" y="${y+27.5}" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="12.5" font-weight="600" fill="#eef3f1">${esc(p.n)}</text></g>`;});});
+h+=nodes+`<circle cx="${cx}" cy="${cy}" r="54" fill="url(#g)"/><circle class="pulse" cx="${cx}" cy="${cy}" r="54" fill="none" stroke="#e2452b" stroke-width="2"><animate attributeName="r" values="54;80" dur="2.8s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="2.8s" repeatCount="indefinite"/></circle><text x="${cx}" y="${cy+11}" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-weight="900" font-size="32" fill="#fff">FG</text>`;
+svg.innerHTML=h;
+}
+</script>
+</body>
+</html>
