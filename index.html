@@ -163,8 +163,11 @@ const P=[
  {n:'MuhasebePro',c:'tek',d:'Küçük işletmeler için tek dosyalık, kolay muhasebe yazılımı.',s:'b',k:'Gıda Bizde\'de kullanılıyor, geliştiriliyor'},
  {n:'AdisyonPro',c:'tek',d:'Restoran ve kafeler için adisyon ve sipariş yönetimi.',s:'b',k:'Satışa hazırlanıyor'},
  {n:'Meydan Live',c:'tek',d:'Canlı yayınlar için izleyicinin yorum ve hediyeyle oynadığı 3D oyunlar; Türkçe, İngilizce, Rusça ve Arapça.',s:'b',k:'Canlı yayında test ediliyor',u:'https://meydanlive.com'},
- {n:'KlipStüdyo',c:'tek',d:'Uzun videolardan kısa dikey klipler çıkaran araç.',s:'b',k:'Geliştiriliyor'},
+ {n:'KlipStüdyo',c:'tek',d:'Uzun videolardan altyazılı, kısa dikey klipler çıkaran yapay zekâ aracı.',s:'a',k:'Erken erişim açık',u:'https://klipstudyo.com'},
+ {n:'KlipÖdül',c:'tek',d:'Klipçilerin markaların videolarından klip kesip izlenme başına kazandığı platform.',s:'a',k:'Yayında',u:'https://klipodul.com'},
+ {n:'Ödev & Sınav Asistanı',m:'Ödev Asistanı',c:'tek',d:'LGS öğrencileri için yapay zekâ destekli ders çalışma ve sınav hazırlık asistanı.',s:'a',k:'Yayında',u:'https://lgsasistani.com'},
  {n:'VoiceBase',c:'tek',d:'İşletmeler için yapay zekâ sesli asistan paneli.',s:'b',k:'Geliştiriliyor'},
+ {n:'LGS Soru Çözüm',m:'LGS Deneme',c:'tek',d:'YKS, KPSS ve LGS için ücretsiz online deneme sınavları ve soru bankası.',s:'a',k:'Yayında',u:'https://lgssorucozum.com'},
  {n:'Kartvizitlik',c:'tek',d:'Kâğıt kartvizitleri dijital rehbere çeviren uygulama.',s:'c',k:'Fikir aşamasında'},
  {n:'Gıda Bizde',c:'gida',d:'Köfte üretimi, hal ürünleri ve işletmelere toptan gıda satışı.',s:'a',k:'Aktif'},
  {n:'Ajans2fe',c:'medya',d:'İşletmelere web sitesi, sosyal medya ve reklam hizmeti veren dijital ajans.',s:'a',k:'Aktif',u:'https://ajans2fe.com'},
@@ -188,14 +191,14 @@ const S=[['01','Web sitesi','Hızlı açılan, telefonda düzgün görünen, Goo
 document.getElementById('svc').innerHTML=S.map(([n,t,d])=>`<div class="sv"><div class="no">${n}</div><h3>${t}</h3><p>${d}</p></div>`).join('');
 // proje ağı
 const svg=document.getElementById('net');const cx=300,cy=260;
-const groups=[['tek',P.filter(p=>p.c==='tek'),-Math.PI*0.95,-Math.PI*0.13],['gida',P.filter(p=>p.c==='gida'),Math.PI*0.06,Math.PI*0.6],['medya',P.filter(p=>p.c==='medya'),Math.PI*0.74,Math.PI*0.88]];
+const groups=[['tek',P.filter(p=>p.c==='tek'),-Math.PI*0.99,-Math.PI*0.01],['gida',P.filter(p=>p.c==='gida'),Math.PI*0.06,Math.PI*0.6],['medya',P.filter(p=>p.c==='medya'),Math.PI*0.74,Math.PI*0.88]];
 let h=`<defs><radialGradient id="g" cx="50%" cy="40%"><stop offset="0" stop-color="#ff7a5c"/><stop offset="1" stop-color="#c7351d"/></radialGradient></defs>`;
 for(let r=80;r<=260;r+=60)h+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#ffffff14"/>`;
 let nodes='';
-groups.forEach(([c,list,a0,a1])=>{list.forEach((p,i)=>{const a=a0+(a1-a0)*(list.length>1?i/(list.length-1):.5);const R=i%2?205:160;const x=cx+Math.cos(a)*R,y=cy+Math.sin(a)*R*.9;
+groups.forEach(([c,list,a0,a1])=>{list.forEach((p,i)=>{const a=a0+(a1-a0)*(list.length>1?i/(list.length-1):.5);const R=c==='tek'?[150,198,240][i%3]:(i%2?205:160);const x=cx+Math.cos(a)*R,y=cy+Math.sin(a)*R*.9;
  h+=`<path d="M${cx} ${cy} Q${cx+Math.cos(a)*R*.5+20} ${cy+Math.sin(a)*R*.45} ${x} ${y}" fill="none" stroke="${COL[c]}" stroke-opacity=".55" stroke-width="2"/>`;
- const w=Math.max(70,p.n.length*7.4+22);const lx=Math.min(590-w,Math.max(10,x-w/2));
- nodes+=`<g><circle cx="${x}" cy="${y}" r="7" fill="${COL[c]}" stroke="#0f2e33" stroke-width="3"/><rect x="${lx}" y="${y+11}" width="${w}" height="24" rx="12" fill="#ffffff12"/><text x="${lx+w/2}" y="${y+27.5}" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="12.5" font-weight="600" fill="#eef3f1">${esc(p.n)}</text></g>`;});});
+ const lbl=p.m||p.n;const w=Math.max(70,lbl.length*7.4+22);const lx=Math.min(590-w,Math.max(10,x-w/2));
+ nodes+=`<g><circle cx="${x}" cy="${y}" r="7" fill="${COL[c]}" stroke="#0f2e33" stroke-width="3"/><rect x="${lx}" y="${y+11}" width="${w}" height="24" rx="12" fill="#ffffff12"/><text x="${lx+w/2}" y="${y+27.5}" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="12.5" font-weight="600" fill="#eef3f1">${esc(lbl)}</text></g>`;});});
 h+=nodes+`<circle cx="${cx}" cy="${cy}" r="54" fill="url(#g)"/><circle class="pulse" cx="${cx}" cy="${cy}" r="54" fill="none" stroke="#e2452b" stroke-width="2"><animate attributeName="r" values="54;80" dur="2.8s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="2.8s" repeatCount="indefinite"/></circle><text x="${cx}" y="${cy+11}" text-anchor="middle" font-family="Archivo,system-ui,sans-serif" font-weight="900" font-size="32" fill="#fff">FG</text>`;
 svg.innerHTML=h;
 }
